@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>System Breach</title>
+
+<style>
+body{
+margin:0;
+background:black;
+overflow:hidden;
+font-family:monospace;
+color:#00ff00;
+}
+
+canvas{
+display:block;
+}
+
+.mensaje{
+position:absolute;
+top:15%;
+width:100%;
+text-align:center;
+font-size:38px;
+text-shadow:0 0 10px #00ff00;
+}
+
+.ip{
+position:absolute;
+top:30%;
+width:100%;
+text-align:center;
+font-size:26px;
+color:#00ff00;
+}
+
+.contador{
+position:absolute;
+top:60%;
+width:100%;
+text-align:center;
+font-size:35px;
+color:red;
+text-shadow:0 0 10px red;
+}
+
+.cam{
+position:absolute;
+bottom:20px;
+right:20px;
+border:2px solid red;
+width:220px;
+height:160px;
+display:flex;
+align-items:center;
+justify-content:center;
+color:red;
+font-size:14px;
+}
+</style>
+</head>
+
+<body onclick="fullscreen()">
+
+<canvas id="matrix"></canvas>
+
+<div class="mensaje" id="mensaje">CONECTANDO AL SISTEMA...</div>
+
+<div class="ip" id="ip"></div>
+
+<div class="contador" id="contador"></div>
+
+<div class="cam">📷 CÁMARA ACTIVADA</div>
+
+<audio id="hack">
+<source src="https://www.soundjay.com/mechanical/keyboard-1.mp3">
+</audio>
+
+<script>
+
+function fullscreen(){
+document.documentElement.requestFullscreen();
+document.getElementById("hack").play();
+}
+
+function generarIP(){
+return Math.floor(Math.random()*255)+"."+
+Math.floor(Math.random()*255)+"."+
+Math.floor(Math.random()*255)+"."+
+Math.floor(Math.random()*255);
+}
+
+document.getElementById("ip").innerHTML="IP DETECTADA: "+generarIP();
+
+var canvas=document.getElementById("matrix");
+var ctx=canvas.getContext("2d");
+
+canvas.height=window.innerHeight;
+canvas.width=window.innerWidth;
+
+var letras="01ABCDEFGHIJKLMNOPQRSTUVWXYZ#$%&";
+letras=letras.split("");
+
+var fontSize=16;
+var columnas=canvas.width/fontSize;
+
+var drops=[];
+
+for(var x=0;x<columnas;x++)
+drops[x]=1;
+
+function draw(){
+
+ctx.fillStyle="rgba(0,0,0,0.05)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+
+ctx.fillStyle="#0F0";
+ctx.font=fontSize+"px monospace";
+
+for(var i=0;i<drops.length;i++){
+
+var text=letras[Math.floor(Math.random()*letras.length)];
+
+ctx.fillText(text,i*fontSize,drops[i]*fontSize);
+
+if(drops[i]*fontSize>canvas.height && Math.random()>0.975)
+drops[i]=0;
+
+drops[i]++;
+}
+}
+
+setInterval(draw,33);
+
+setTimeout(()=>{
+document.getElementById("mensaje").innerHTML="ACCESO COMPLETO";
+},4000);
+
+setTimeout(()=>{
+document.getElementById("mensaje").innerHTML="CÁMARA DEL DISPOSITIVO ACTIVADA";
+},7000);
+
+var tiempo=15;
+
+setTimeout(()=>{
+
+var contador=document.getElementById("contador");
+
+var intervalo=setInterval(()=>{
+
+contador.innerHTML="BORRANDO SISTEMA EN: "+tiempo;
+
+tiempo--;
+
+if(tiempo<0){
+contador.innerHTML="SISTEMA ELIMINADO";
+clearInterval(intervalo);
+}
+
+},1000);
+
+},9000);
+
+</script>
+
+</body>
+</html>
